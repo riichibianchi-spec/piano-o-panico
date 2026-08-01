@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Piano o Panico? — Trading Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>.close-button{font-size:25px;line-height:1;padding-bottom:3px;width:40px;height:40px;position:relative;z-index:2}</style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#dashboard" aria-label="Piano o Panico home"><span class="brand-mark">?</span> PIANO O PANICO?</a>
+        <div class="top-actions"><span class="sync-dot"></span><span class="synced">SAVED LOCALLY</span><button class="new-trade-button" id="openTrade">+ New trade</button></div>
+      </header>
+
+      <section class="hero" id="dashboard">
+        <p class="eyebrow">Trading journal personale</p>
+        <h1>Piano o <em>panico?</em></h1>
+        <p class="hero-copy">Meno impulsi. Più dati. E ogni tanto, un po’ di gloria.</p>
+      </section>
+
+      <section class="metrics" aria-label="Trading performance overview">
+        <article class="metric primary"><p>Guadagno / Perdita</p><strong id="totalPL">0.00</strong><span id="plTrend">Inizia a registrare i trade</span></article>
+        <article class="metric"><p>Trade totali</p><strong id="totalTrades">0</strong><span id="tradeSub">Tutto il periodo</span></article>
+        <article class="metric"><p>Percentuale vincente</p><strong id="winRate">—</strong><span id="winSub">Nessun trade chiuso</span></article>
+        <article class="metric"><p>Serie attuale</p><strong id="streak">—</strong><span id="streakSub">Registra il primo trade</span></article>
+      </section>
+
+      <section class="workspace">
+        <div class="calendar-card">
+          <div class="calendar-header"><div><p class="eyebrow">Daily performance</p><h2 id="monthTitle">Month</h2></div><div class="month-controls"><button id="previousMonth" aria-label="Previous month">←</button><button id="todayButton">Today</button><button id="nextMonth" aria-label="Next month">→</button></div></div>
+          <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+          <div class="calendar-key"><span><i class="key-win"></i>Profitable day</span><span><i class="key-loss"></i>Loss day</span><span><i class="key-flat"></i>Flat day</span></div>
+        </div>
+
+        <aside class="day-card" id="dayDetails">
+          <div class="day-card-heading"><div><p class="eyebrow">Selected day</p><h2 id="selectedDate">Select a day</h2></div><button id="quickAdd" class="icon-button" aria-label="Add a trade">+</button></div>
+          <div class="empty-state" id="dayEmpty"><span class="empty-icon">◌</span><p>Choose a day to see its trades.</p></div>
+          <div id="dayTrades" class="day-trades" hidden></div>
+        </aside>
+      </section>
+
+      <section class="recent-section"><div class="section-heading"><div><p class="eyebrow">Latest activity</p><h2>Recent trades</h2></div><button class="text-button" id="viewAll">View all <span>→</span></button></div><div class="recent-list" id="recentList"></div></section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="trade-modal" aria-modal="true" role="dialog" aria-labelledby="tradeTitle">
+        <div class="modal-header"><div><p class="eyebrow">Inserimento rapido</p><h2 id="tradeTitle">Nuovo trade</h2></div><button type="button" class="close-button" id="closeTrade" aria-label="Chiudi finestra" onclick="document.getElementById('modalBackdrop').style.display='none';document.getElementById('modalBackdrop').hidden=true">×</button></div>
+        <form id="tradeForm">
+          <div class="form-grid">
+            <label>Pair<input name="market" placeholder="es. NAS100" required maxlength="12" /></label>
+            <label>Date<input type="date" name="date" required /></label>
+            <label>Direzione<select name="direction"><option>Long</option><option>Short</option></select></label>
+            <label>Hai rispettato il piano?<select name="plan"><option value="yes">Sì</option><option value="no">No</option></select></label>
+            <label class="span-two">Guadagno / Perdita<input type="number" name="pl" placeholder="0.00" step="0.01" required /></label>
+            <label class="span-two">Notes <span class="optional">optional</span><textarea name="notes" rows="2" placeholder="What did you see? What would you repeat?"></textarea></label>
+          </div>
+          <div class="modal-footer"><button type="button" class="cancel-button" id="cancelTrade" onclick="document.getElementById('modalBackdrop').style.display='none';document.getElementById('modalBackdrop').hidden=true">Chiudi</button><button type="submit" class="save-button">Salva trade <span>↗</span></button></div>
+        </form>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
